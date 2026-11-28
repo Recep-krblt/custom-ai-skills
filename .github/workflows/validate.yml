@@ -1,0 +1,59 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-skills-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Validate all skill categories
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          for cat in akademik-ve-yazim kalite-guvenlik-ve-mimari verimlilik-ve-otomasyon yapay-zeka-ve-veri-bilimi yazilim-gelistirme; do
+            python verimlilik-ve-otomasyon/skill-and-mcp-tools/scripts/validate_skills.py "$cat"
+          done
+
+      - name: Privacy and secret hygiene check
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          home_pat = re.compile(r'(?:C:[\\/]+Users[\\/]+|/(?:Users|home)/)(?!<USERNAME>|<USER>|runner|ubuntu)[A-Za-z0-9._-]+')
+          tok_pat = re.compile(r'(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|AIzaSy[A-Za-z0-9_-]{20,})')
+          hits = []
+          for p in sorted(pathlib.Path('.').rglob('*')):
+              if not p.is_file() or '.git' in p.parts:
+                  continue
+              if p.as_posix() == '.github/workflows/validate.yml':
+                  continue
+              try:
+                  txt = p.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  continue
+              for idx, line in enumerate(txt.splitlines(), 1):
+                  if home_pat.search(line) or tok_pat.search(line):
+                      hits.append(f"{p}:{idx}")
+          if hits:
+              print("Sensitive pattern(s) detected:\n" + "\n".join(hits))
+              sys.exit(1)
+          print("PRIVACY_CHECK_OK (0 hits)")
+          PY

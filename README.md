@@ -2,9 +2,9 @@
 
 **[Türkçe](#türkçe-özet) | [English](#english-overview) | [Kurulum & Kullanım / Installation](#kurulum-ve-kullanım--installation)**
 
-Antigravity, Claude Code, Cursor ve benzeri yapay zekâ kodlama ajanları için oluşturulmuş ve özelleştirilmiş **12 modüler yetenek (skill)** paketinin kişisel verilerden arındırılmış arşividir. Her yetenek; düşük başlangıç bağlam maliyeti için kısa bir `SKILL.md` yönlendiricisi, ilgili `references/` belgeleri ve yardımcı `scripts/` araçlarıyla birlikte gelir.
+Antigravity, Claude Code, Cursor ve benzeri yapay zekâ kodlama ajanları için oluşturulmuş ve özelleştirilmiş **12 modüler yetenek (skill)** paketinin kişisel verilerden arındırılmış arşividir. Her yetenek; düşük başlangıç bağlam maliyeti için kısa bir `SKILL.md` yönlendiricisi, ilgili `references/` belgeleri ve yardımcı `scripts/` araçlarıyla birlikte gelir. Uzman denetim/onarım rolleri (`/denetle` + `/cerrah`) ve tasarım eklentileri ise kardeş repo [`custom-ai-plugins`](https://github.com/Recep-krblt/custom-ai-plugins) altında tutulur.
 
-> This repository curates **12 customized AI agent skill packs** across software engineering, quality/security, workflow automation, Turkish academic writing, and data science—scrubbed of local machine paths, credentials, and private project identifiers.
+> This repository curates **12 customized MIT AI agent skill packs** across software engineering, quality/security, workflow automation, Turkish academic writing, and data science—scrubbed of local machine paths, credentials, and private project identifiers. Companion multi-license Antigravity plugins (`/denetle`, `/cerrah`, and design contracts) live in [`custom-ai-plugins`](https://github.com/Recep-krblt/custom-ai-plugins).
 
 ---
 
@@ -15,7 +15,7 @@ Bu depodaki yetenekler, sistemdeki varsayılan/yerleşik yetenekler ve dışarı
 | Kategori | Yetenek (Skill) | Açıklama | Referans / Betik |
 | :--- | :--- | :--- | :--- |
 | `yazilim-gelistirme/` | [`backend-and-sql`](yazilim-gelistirme/backend-and-sql/SKILL.md) | Node, Go, Python ve Java 21 / Spring Boot 3 REST API mimarisi, Go ve saf Java eşzamanlılık desenleri ile PostgreSQL (`IDENTITY`, `TIMESTAMPTZ`, `EXCLUDE`/`INCLUDE`/`BRIN`/partitioning) şema ve sorgu optimizasyonu. | 4 referans |
-| `yazilim-gelistirme/` | [`web-frontend-suite`](yazilim-gelistirme/web-frontend-suite/SKILL.md) | React, Next.js, Astro, Tailwind CSS ve HTML/CSS arayüz geliştirme, statik siteden dinamik CMS/SSR'a geçiş & hardcoded ayıklama (`audit_hardcoded.py`), Core Web Vitals optimizasyonu ve Playwright otomasyonu (`with_server.py`). | 5 referans, 2 betik |
+| `yazilim-gelistirme/` | [`web-frontend-suite`](yazilim-gelistirme/web-frontend-suite/SKILL.md) | React, Next.js, Astro, Tailwind CSS ve HTML/CSS arayüz geliştirme, statik siteden dinamik CMS/SSR'a geçiş & hardcoded ayıklama (`audit_hardcoded.py`), Core Web Vitals optimizasyonu ve Playwright otomasyonu (`with_server.py`). | 5 referans, 2 betik, 3 örnek |
 | `yazilim-gelistirme/` | [`systems-and-desktop`](yazilim-gelistirme/systems-and-desktop/SKILL.md) | Modern C11/C++17–23, CMake, sanitizer kullanımı, Electron main/preload/IPC güvenliği, Win32 API kancaları ve native Node C++ eklentileri. | 2 referans |
 | `kalite-guvenlik-ve-mimari/` | [`workflow-planning-execution`](kalite-guvenlik-ve-mimari/workflow-planning-execution/SKILL.md) | Özellik tasarımı, derin modül/seam mimarisi (`architecture-design.md`), klasör yapısı denetimi & güvenli taşıma (`audit_repo_layout.py`), planlama, paralel ajan koordinasyonu ve görev doğrulama (`sdd_helper.py`). | 18 referans, 2 betik |
 | `kalite-guvenlik-ve-mimari/` | [`quality-testing-review`](kalite-guvenlik-ve-mimari/quality-testing-review/SKILL.md) | Kök neden analizi, zaman aşımı korumalı TDD (`run_with_timeout.py`), kararsız test temizliği (`find_polluter.py`), çok-dilli kod sadeleştirme, birleştirilmiş review kontrol listesi ve doğrulama kapısı. | 11 referans, 2 betik |
@@ -36,7 +36,7 @@ All 12 skill packages are self-contained inside 5 thematic folders. Built-in def
 | Category | Skill | Summary | Assets |
 | :--- | :--- | :--- | :--- |
 | `yazilim-gelistirme/` | [`backend-and-sql`](yazilim-gelistirme/backend-and-sql/SKILL.md) | REST API architecture (Node/Go/Python/Java 21 / Spring Boot 3), Go & core Java concurrency patterns, and PostgreSQL (`IDENTITY`, `TIMESTAMPTZ`, `EXCLUDE`/`INCLUDE`/`BRIN`/partitioning) optimization. | 4 refs |
-| `yazilim-gelistirme/` | [`web-frontend-suite`](yazilim-gelistirme/web-frontend-suite/SKILL.md) | React, Next.js, Astro, Tailwind CSS UI engineering, static-to-dynamic CMS/SSR extraction (`audit_hardcoded.py`), Core Web Vitals tuning, aesthetic design guidance, and Playwright E2E helper (`with_server.py`). | 5 refs, 2 scripts |
+| `yazilim-gelistirme/` | [`web-frontend-suite`](yazilim-gelistirme/web-frontend-suite/SKILL.md) | React, Next.js, Astro, Tailwind CSS UI engineering, static-to-dynamic CMS/SSR extraction (`audit_hardcoded.py`), Core Web Vitals tuning, aesthetic design guidance, and Playwright E2E helper (`with_server.py`). | 5 refs, 2 scripts, 3 examples |
 | `yazilim-gelistirme/` | [`systems-and-desktop`](yazilim-gelistirme/systems-and-desktop/SKILL.md) | Modern C11/C++17–23, CMake & sanitizers, Electron IPC/preload security, Win32 API hooks, and native Node C++ addons. | 2 refs |
 | `kalite-guvenlik-ve-mimari/` | [`workflow-planning-execution`](kalite-guvenlik-ve-mimari/workflow-planning-execution/SKILL.md) | Spec breakdown, brainstorming, deep module/seam architecture (`architecture-design.md`), directory layout audit & safe reorganization (`audit_repo_layout.py`), execution loops, parallel dispatch, and state tracking (`sdd_helper.py`). | 18 refs, 2 scripts |
 | `kalite-guvenlik-ve-mimari/` | [`quality-testing-review`](kalite-guvenlik-ve-mimari/quality-testing-review/SKILL.md) | Root-cause debugging, timeout-guarded TDD (`run_with_timeout.py`), test-pollution discovery (`find_polluter.py`), polyglot code simplification, merged review checklist, and verification gates. | 11 refs, 2 scripts |
@@ -52,19 +52,28 @@ All 12 skill packages are self-contained inside 5 thematic folders. Built-in def
 
 ## Kurulum ve Kullanım / Installation
 
-1. Kullanmak istediğiniz yetenek klasörünü ajanınızın global yetenek dizinine kopyalayın (örneğin `~/.gemini/config/skills/`, `~/.claude/skills/` veya `~/.cursor/skills/`):
+1. Kullanmak istediğiniz yetenek klasörünü (veya tüm kategorilerdeki paketleri) ajanınızın global yetenek dizinine kopyalayın (`~/.gemini/config/skills/`, `~/.claude/skills/` veya `~/.cursor/skills/`):
    ```bash
-   # Örnek: token-and-context-ops yeteneğini kurma
-   cp -r verimlilik-ve-otomasyon/token-and-context-ops ~/.gemini/config/skills/
+   # Bash (Linux/macOS): tüm yetenekleri tek komutta kurma
+   mkdir -p ~/.gemini/config/skills
+   for dir in akademik-ve-yazim kalite-guvenlik-ve-mimari verimlilik-ve-otomasyon yapay-zeka-ve-veri-bilimi yazilim-gelistirme; do
+     cp -r "$dir"/* ~/.gemini/config/skills/
+   done
    ```
-2. Bazı doküman ve komut örneklerindeki yer tutucuları kendi ortamınıza göre güncelleyin:
-   - `<USERNAME>`, `<PROJECT_PATH>`: yerel kullanıcı adınız ve proje dosya yolunuz
-   - `<PROJECT_NAME>`: örnek komutlardaki proje adınız
-   - `<GITHUB_TOKEN>`, `<API_KEY>`, `<API_TOKEN>`: örnek komutlardaki kimlik doğrulama değerleri
-3. Bir kategori klasöründeki tüm yeteneklerin şema, iç bağlantı ve Python sözdizimi doğrulamasını çalıştırmak için:
+   ```powershell
+   # Windows PowerShell: tüm yetenekleri global dizine kurma
+   New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\skills" | Out-Null
+   Get-ChildItem -Directory -Include akademik-ve-yazim,kalite-guvenlik-ve-mimari,verimlilik-ve-otomasyon,yapay-zeka-ve-veri-bilimi,yazilim-gelistirme |
+     Get-ChildItem -Directory | Copy-Item -Recurse -Destination "$HOME\.gemini\config\skills" -Force
+   ```
+2. Bazı doküman ve komut örneklerindeki yer tutucuları kendi ortamınıza göre güncelleyin (`<USERNAME>`, `<PROJECT_PATH>`, `<PROJECT_NAME>`, `<GITHUB_TOKEN>`, `<API_KEY>`, `<API_TOKEN>`).
+3. Tüm kategorilerin şema, iç bağlantı ve Python sözdizimi doğrulamasını çalıştırmak için (GitHub Actions CI ile push/PR anında da otomatik koşar):
    ```bash
-   python verimlilik-ve-otomasyon/skill-and-mcp-tools/scripts/validate_skills.py verimlilik-ve-otomasyon
+   for cat in akademik-ve-yazim kalite-guvenlik-ve-mimari verimlilik-ve-otomasyon yapay-zeka-ve-veri-bilimi yazilim-gelistirme; do
+     python verimlilik-ve-otomasyon/skill-and-mcp-tools/scripts/validate_skills.py "$cat"
+   done
    ```
+4. Uzman inceleme rolleri (`/denetle` + `/cerrah`) ve tasarım sözleşmelerini kurmak için [`custom-ai-plugins`](https://github.com/Recep-krblt/custom-ai-plugins) deposuna göz atın.
 
 ---
 

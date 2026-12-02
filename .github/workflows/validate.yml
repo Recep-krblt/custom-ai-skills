@@ -33,6 +33,11 @@ jobs:
             python verimlilik-ve-otomasyon/skill-and-mcp-tools/scripts/validate_skills.py "$cat"
           done
 
+      - name: Run helper script unit tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m unittest discover -s tests -v
+
       - name: Privacy and secret hygiene check
         run: |
           python - <<'PY'

@@ -67,11 +67,12 @@ All 12 skill packages are self-contained inside 5 thematic folders. Built-in def
      Get-ChildItem -Directory | Copy-Item -Recurse -Destination "$HOME\.gemini\config\skills" -Force
    ```
 2. Bazı doküman ve komut örneklerindeki yer tutucuları kendi ortamınıza göre güncelleyin (`<USERNAME>`, `<PROJECT_PATH>`, `<PROJECT_NAME>`, `<GITHUB_TOKEN>`, `<API_KEY>`, `<API_TOKEN>`).
-3. Tüm kategorilerin şema, iç bağlantı ve Python sözdizimi doğrulamasını çalıştırmak için (GitHub Actions CI ile push/PR anında da otomatik koşar):
+3. Tüm kategorilerin şema, iç bağlantı, Python sözdizimi ve yardımcı betik birim testlerini çalıştırmak için (GitHub Actions CI ile push/PR anında da otomatik koşar):
    ```bash
    for cat in akademik-ve-yazim kalite-guvenlik-ve-mimari verimlilik-ve-otomasyon yapay-zeka-ve-veri-bilimi yazilim-gelistirme; do
      python verimlilik-ve-otomasyon/skill-and-mcp-tools/scripts/validate_skills.py "$cat"
    done
+   python -m unittest discover -s tests -v
    ```
 4. Uzman inceleme rolleri (`/denetle` + `/cerrah`) ve tasarım sözleşmelerini kurmak için [`custom-ai-plugins`](https://github.com/Recep-krblt/custom-ai-plugins) deposuna göz atın.
 

@@ -29,6 +29,7 @@ TARGET_EXTS = {
     ".astro",
     ".vue",
     ".svelte",
+    ".go",
     ".tmpl",
     ".gohtml",
     ".tpl",
@@ -37,6 +38,7 @@ TARGET_EXTS = {
 }
 
 UI_ARRAY_EXTS = {".js", ".jsx", ".ts", ".tsx", ".astro", ".vue", ".svelte"}
+MARKUP_EXTS = TARGET_EXTS - {".go"}
 
 SKIP_DIRS = {
     ".git",
@@ -78,7 +80,7 @@ RULES: list[tuple[str, str, re.Pattern[str], set[str] | None]] = [
         "hardcoded_origin",
         "P1",
         re.compile(r"https?://(?:localhost|127\.0\.0\.1|0\.0\.0\.0)(?::\d+)?"),
-        None,
+        MARKUP_EXTS,
     ),
     (
         "static_html_link",
@@ -87,7 +89,7 @@ RULES: list[tuple[str, str, re.Pattern[str], set[str] | None]] = [
             r"""href\s*=\s*["'](?!https?:|mailto:|tel:|#)(?:[^"']*\.html?(?:[?#][^"']*)?)["']""",
             re.IGNORECASE,
         ),
-        None,
+        MARKUP_EXTS,
     ),
     (
         "relative_or_static_asset_path",
@@ -96,7 +98,7 @@ RULES: list[tuple[str, str, re.Pattern[str], set[str] | None]] = [
             r"""(?:(?:src|href|poster|data-src)\s*=\s*["']|url\(\s*["']?)(?!(?:https?:|data:|blob:|\{\{|\$\{))(?:\.?\.?/)?(?:assets|images|img|static|media|fonts)/[^"')\s>]+""",
             re.IGNORECASE,
         ),
-        None,
+        MARKUP_EXTS,
     ),
     (
         "inline_static_data_array",
@@ -108,7 +110,7 @@ RULES: list[tuple[str, str, re.Pattern[str], set[str] | None]] = [
         "hardcoded_contact_uri",
         "P3",
         re.compile(r"""href\s*=\s*["'](?:mailto:|tel:)[^"'{}]+["']""", re.IGNORECASE),
-        None,
+        MARKUP_EXTS,
     ),
 ]
 

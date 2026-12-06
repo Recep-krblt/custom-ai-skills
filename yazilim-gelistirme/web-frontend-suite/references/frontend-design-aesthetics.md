@@ -8,6 +8,12 @@ If the brief does not identify what the product or subject matter is, identify i
 
 ## Design principles
 
+Calibrate visual ambition to the screen's primary mode rather than forcing one look across every product surface:
+- **Persuasion** (landing, pricing, campaign): Bold point of view, strong hero focal point, conversion clarity.
+- **Operations** (dashboards, admin panels, forms, settings): Scanability, density, consistent familiar patterns, and restraint — never style an admin workspace like a marketing landing page.
+- **Reading** (docs, articles, changelogs): Clear typographic hierarchy, comfortable line length, calm layout.
+- **Showcase** (portfolios, galleries): Lead with the artifact in the first viewport; let interface chrome recede.
+
 For web designs, the hero is the first thing viewers will see. Open with the most characteristic thing in the subject's world, in the form that is most appropriate: a headline, an image, an animation, a live demo, an interactive moment, or other treatments. Be deliberate with your choice: a big number with a small label, supporting stats, and a gradient accent is the default treatment, so only use it if that's truly the best option.
 
 Typography carries the personality of the page. You don't need a different typeface for display or headline text and body content: use one family or two, and if two, make them clearly distinct.
@@ -51,6 +57,9 @@ When writing the code, be careful of structuring your CSS selector specificities
 ## Restraint and self-critique
 
 Spend your boldness in one place. Let one element be the memorable thing, keep everything around it quiet and disciplined, and cut any decoration that does not serve the brief. Build to a quality floor without announcing it: responsive down to mobile, visible keyboard focus, reduced motion respected, visually accessible, harmonious color palettes. Critique your own work as you build, taking screenshots to review if your environment supports it — a picture is worth 1000 tokens. Consider Chanel's advice: before leaving the house, take a look in the mirror and remove one accessory. Human creatives have memory and always try to do something new, so if you have a space to quickly jot down notes about what you've tried, it can help you in future passes.
+
+- **Single-layer elevation & tinted secondary text:** Choose one depth cue per surface (either a crisp border OR a soft offset shadow — pairing a `1px` border with a wide soft shadow creates a muddy "ghost card"); on colored surfaces, tint secondary text from that surface's hue/foreground instead of flat neutral gray.
+- **Theme browser surfaces & tabular figures:** Style `::selection`, keyboard focus rings, custom scrollbars, and numeric tables/KPIs (`font-variant-numeric: tabular-nums`) to match the palette so unstyled browser defaults do not break craft.
 
 ## More on writing in design
 

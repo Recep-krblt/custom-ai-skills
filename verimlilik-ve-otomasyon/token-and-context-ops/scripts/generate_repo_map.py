@@ -1829,6 +1829,84 @@ def find_callers(root_path: Path, file_entries, query, scope=None, use_regex=Fal
     return results
 
 
+_CALLER_SKIP_IDS = {
+    'if', 'for', 'while', 'return', 'get', 'set', 'class', 'def', 'func',
+    'function', 'method', 'async', 'export', 'const', 'let', 'var', 'pub',
+    'fn', 'type', 'struct', 'interface', 'define', 'route', 'key', 'target',
+}
+
+
+def _extract_caller_identifier(enc_name: str):
+    """Extract a clean symbol identifier from an enclosing map label, or None."""
+    if not enc_name:
+        return None
+    s = enc_name.strip()
+    if not s or s.startswith(('<', '#', 'route ', 'key ', 'define ', 'var ')):
+        return None
+    s = re.sub(r'^func\s*\([^)]*\)\s*', '', s)
+    s = re.sub(r'\(.*$', '', s).strip()
+    if not s:
+        return None
+    token = s.split()[-1].rstrip(':,')
+    if '.' in token:
+        token = token.split('.')[-1]
+    if not re.match(r'^[A-Za-z_][A-Za-z0-9_]*$', token):
+        return None
+    if len(token) < 2 or token.lower() in _CALLER_SKIP_IDS:
+        return None
+    return token
+
+
+def _next_caller_frontier(hop_results, visited):
+    frontier = []
+    seen_local = set()
+    for _, hits, _ in hop_results:
+        for _, tag, _ in hits:
+            if not (tag.startswith('[in ') and tag.endswith(']')):
+                continue
+            ident = _extract_caller_identifier(tag[4:-1])
+            if ident and ident not in visited and ident not in seen_local:
+                seen_local.add(ident)
+                frontier.append(ident)
+    return frontier
+
+
+def find_callers_multi_hop(root_path: Path, file_entries, query, depth=1, scope=None, use_regex=False, max_per_file=15, max_frontier=40):
+    """Trace callers iteratively up to `depth` hops with cycle prevention."""
+    visited = set()
+    if not use_regex:
+        visited.update(t.strip() for t in query.split('|') if t.strip())
+
+    hop1 = find_callers(
+        root_path, file_entries, query, scope=scope, use_regex=use_regex, max_per_file=max_per_file
+    )
+    if use_regex:
+        for _, hits, _ in hop1:
+            for _, tag, snippet in hits:
+                if tag == '[def]':
+                    m = re.search(r'(?:def|func(?:\s*\([^)]*\))?|function|fn)\s+([A-Za-z_][A-Za-z0-9_]*)', snippet)
+                    if m:
+                        visited.add(m.group(1))
+
+    hops = [(1, query, hop1, 0)]
+    frontier = _next_caller_frontier(hop1, visited)
+
+    for hop_num in range(2, depth + 1):
+        if not frontier:
+            break
+        trunc_frontier = max(0, len(frontier) - max_frontier)
+        active = frontier[:max_frontier]
+        visited.update(active)
+        hop_query = '|'.join(active)
+        hop_res = find_callers(
+            root_path, file_entries, hop_query, scope=scope, use_regex=False, max_per_file=max_per_file
+        )
+        hops.append((hop_num, ', '.join(active), hop_res, trunc_frontier))
+        frontier = _next_caller_frontier(hop_res, visited)
+
+    return hops
+
+
 def get_git_changed_paths(root_path: Path):
     try:
         res = subprocess.run(
@@ -1970,6 +2048,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Only check if map is stale without regenerating")
     parser.add_argument("--find", "-f", help="Instant symbol/path search across project (supports '|' OR queries)")
     parser.add_argument("--callers", "-c", help="Trace definitions & call/reference sites of symbol(s) across project (supports '|')")
+    parser.add_argument("--depth", type=int, default=1, help="Max caller hop depth for --callers (default: 1; >1 traces callers of callers)")
     parser.add_argument("--in", "-i", dest="scope", help="Filter output/search to paths containing substring")
     parser.add_argument("--regex", "-E", action="store_true", help="Treat --find / --callers query as a Python regular expression")
     parser.add_argument("--changed", action="store_true", help="Print map symbols only for git-changed (or HEAD) files")
@@ -2043,20 +2122,42 @@ def main():
         sys.exit(0)
 
     if args.callers:
+        if args.depth < 1:
+            print("[RepoMap] Error: --depth must be >= 1.", file=sys.stderr)
+            sys.exit(1)
         per_file_cap = 0 if args.max_symbols == 0 else 15
-        caller_results = find_callers(
-            target_dir, entries, args.callers, scope=args.scope, use_regex=args.regex, max_per_file=per_file_cap
-        )
-        total_hits = sum(len(h) + trunc for _, h, trunc in caller_results)
-        print(f"[RepoMap] Callers / References for '{args.callers}' ({total_hits} hits in {len(caller_results)} files):")
-        if not caller_results:
-            print("  No definitions or references matched.")
-        for path, hits, trunc in caller_results:
-            print(f"  * {path}")
-            for lineno, tag, snippet in hits:
-                print(f"      - L{lineno} {tag}: {snippet}")
-            if trunc:
-                print(f"      - ... (+{trunc} more in file; pass --max-symbols 0 for all)")
+        if args.depth == 1:
+            caller_results = find_callers(
+                target_dir, entries, args.callers, scope=args.scope, use_regex=args.regex, max_per_file=per_file_cap
+            )
+            total_hits = sum(len(h) + trunc for _, h, trunc in caller_results)
+            print(f"[RepoMap] Callers / References for '{args.callers}' ({total_hits} hits in {len(caller_results)} files):")
+            if not caller_results:
+                print("  No definitions or references matched.")
+            for path, hits, trunc in caller_results:
+                print(f"  * {path}")
+                for lineno, tag, snippet in hits:
+                    print(f"      - L{lineno} {tag}: {snippet}")
+                if trunc:
+                    print(f"      - ... (+{trunc} more in file; pass --max-symbols 0 for all)")
+        else:
+            hops = find_callers_multi_hop(
+                target_dir, entries, args.callers, depth=args.depth, scope=args.scope, use_regex=args.regex, max_per_file=per_file_cap
+            )
+            print(f"[RepoMap] Callers / References for '{args.callers}' (depth={args.depth}):")
+            for hop_num, hop_label, hop_results, trunc_frontier in hops:
+                total_hits = sum(len(h) + trunc for _, h, trunc in hop_results)
+                print(f"  [Hop {hop_num}] {hop_label} ({total_hits} hits in {len(hop_results)} files):")
+                if trunc_frontier:
+                    print(f"    (note: +{trunc_frontier} additional enclosing callers omitted at this hop)")
+                if not hop_results:
+                    print("    No definitions or references matched.")
+                for path, hits, trunc in hop_results:
+                    print(f"    * {path}")
+                    for lineno, tag, snippet in hits:
+                        print(f"        - L{lineno} {tag}: {snippet}")
+                    if trunc:
+                        print(f"        - ... (+{trunc} more in file; pass --max-symbols 0 for all)")
         sys.exit(0)
 
     if args.changed:

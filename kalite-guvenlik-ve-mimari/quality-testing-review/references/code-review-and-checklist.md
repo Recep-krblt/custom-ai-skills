@@ -10,6 +10,7 @@ Group all findings by severity:
 ## 2. Two-Stage Review & Read-Only Discipline
 - **Read-Only Audit:** Do not mutate source code during a review unless explicitly asked to apply fixes; report diagnosis, `file#Lx-Ly` evidence, and targeted diffs.
 - **Spec Compliance First, Code Quality Second:** Verify requirements and acceptance criteria before auditing architecture, concurrency, and security.
+- **Expected Load & Shortcut Calibration:** Identify and state the assumed workload from repo docs/deploy config (single-user local script vs. concurrent multi-user/multi-process service) before raising scale or locking findings; treat explicit `shortcut: <limit>, <upgrade trigger>` comments as deliberate decisions unless assumed load exceeds the stated limit.
 - **Surgical Findings Format:** Every finding must include Severity, `File#Lx-Ly`, Rationale, and Targeted Diff:
   ```markdown
   ### [P0 - Blocker] SQL Injection Risk

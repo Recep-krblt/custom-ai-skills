@@ -15,7 +15,14 @@ Do NOT write application code, scaffold files, or run build-out scripts until yo
    - Once intent is clear and a decision has concrete trade-offs, present 2–3 focused approaches (or `ask_question`) with pros/cons and mark your `(Recommended)` pick.
 3. **State defaults out loud & offer fast opt-out:**
    - Any platform, language, library, or UX default you fill in must be stated explicitly as **your proposal** so the user can override it before build.
-   - Apply **YAGNI** ruthlessly: cut speculative config layers, extra wrappers, and unrequested features.
+   - Apply the **6-Step Pre-Coding Minimalism Ladder** (YAGNI) — take the first option that solves the whole job:
+     1. Does it need to exist? Cut unrequested features, config flags, and flexibility.
+     2. Already in this codebase? Reuse existing helpers, patterns, and house components.
+     3. Standard library or native platform feature? Use it unless the repo standardizes a house abstraction.
+     4. Already-installed dependency? Never add a package for a few lines of logic.
+     5. Clear, scannable one-liner? Use it.
+     6. Minimal complete code — **never cutting** trust-boundary validation, data-loss error handling, security, or accessibility.
+   - Tag any deliberate simplification ceiling in code with `shortcut: <limit>, <upgrade trigger>` so deferred limits stay greppable and auditable.
    - If the prompt is already concrete with one obvious implementation path (e.g., `"rename button"`, `"add this CLI flag"`), summarize the concise short design + proposed defaults in one block with an opt-out (*"Or say 'just build it' and I'll proceed"*) instead of forcing multi-round interrogation.
 4. **Present proportional design & optionally cross-check:**
    - Match length to scope (1–2 tight blocks for small changes; short Architecture/Flow, Seams/Files, Error Handling, Testing sections for larger builds).

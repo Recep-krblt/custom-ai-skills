@@ -21,6 +21,7 @@ Group work into logical, dependency-ordered tasks. Every task MUST specify:
   2. Run exact test command and confirm it fails for the expected reason.
   3. Implement minimal passing code (`GREEN`).
   4. Re-run test command (`run_command`) and confirm pass.
+- **Caller Scope & Minimalism:** Before editing shared symbols, trace impacted callers/tests/fixtures (`--callers --depth N`), prefer the smallest complete diff (6-step minimalism ladder in `brainstorming.md`), and tag deliberate ceilings with `shortcut: <limit>, <upgrade trigger>`.
 - **Verification Command:** Exact command + expected output before moving to the next task.
 
 ## Step 3: Output Format in Antigravity

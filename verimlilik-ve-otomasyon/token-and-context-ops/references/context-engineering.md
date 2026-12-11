@@ -30,6 +30,7 @@ Treat the context window as a workbench, not an archive. Manage actively before 
 - **Protect until completion:** Original task goal & hard constraints, active failing error/test output, current target file state, and security/auth invariants.
 - **Compress before dropping:** Replace multi-turn exploration with a 1-sentence root-cause breadcrumb (`"Circular import in db layer resolved by extracting shared interface to types"`).
 - **Order for recency:** Keep static rules first; place the active file range, current error, and next edit closest to generation (reduces lost-in-the-middle recall drop).
+- **Image & Prompt-Cache Hygiene (`>150k` TTFT Cliff):** Direct image reads in the main session are fine under `150k` tokens for `1–2` UI/mockup screenshots needing pixel judgment (suggest `/compact` before transitioning into long multi-file coding). Past `150k` tokens or for bulk screenshot/QA checks, delegate image reads to a subagent returning text-only findings so main-session prompt cache is preserved.
 
 ---
 

@@ -34,3 +34,10 @@ Never dump unfiltered `cat`, `Get-Content`, or raw test output into the context 
   [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
   $env:PYTHONIOENCODING = "utf-8"
   ```
+
+---
+
+## 4. Antigravity Runtime Latency & Parallel Tool Batching
+- **Local Fast-Path `read_file` vs Shell Pipelines:** Built-in `read_file` runs on the local allowlist (`0` cloud safety latency, up to `800` lines / `46 KB` per call), whereas shell pipelines (`|`, `&&`, `;`) escalate to serial cloud review. Never shell out to `cat`/`Get-Content`/`rg` pipelines just to read files.
+- **Same-Turn Parallel Batching:** Pack independent `read_file` calls (whole file if `<=800` lines, `StartLine`–`EndLine` slices if `>800` lines) and non-overlapping `edit_file` edits into a **single parallel turn** instead of serial 1-tool turns (cuts per-turn TTFT overhead to `1/N`).
+- **Synchronous Wait Window on Windows:** For non-daemon `run_command` calls expected to finish within `10s`, pass `WaitMsBeforeAsync: 5000`–`10000` so fast checks return in the current turn without spawning an extra async wakeup turn.
